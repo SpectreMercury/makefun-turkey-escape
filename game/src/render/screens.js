@@ -102,7 +102,7 @@ export function drawDinnerScreen(ctx, world, best, time) {
     { label: 'TIME', value: formatSeconds(world.score.seconds) },
     { label: 'BEST', value: String(best) },
   ], 150, 200);
-  drawRestartPrompt(ctx, 'PRESS ENTER TO TRY AGAIN', 668, time);
+  drawRestartPrompt(ctx, 'PRESS ENTER TO TRY AGAIN', 662, time);
 }
 
 /** The escaped ending: the turkey on a sunrise hill, the farmer shaking his fist far behind. */
@@ -151,7 +151,7 @@ export function drawEscapedScreen(ctx, world, best, time) {
     { label: 'TIMES SPOTTED', value: String(world.score.timesSpotted) },
     { label: 'BEST', value: String(best) },
   ], 720, 268);
-  drawRestartPrompt(ctx, 'PRESS ENTER TO RUN AGAIN', 668, time);
+  drawRestartPrompt(ctx, 'PRESS ENTER TO RUN AGAIN', 662, time);
 }
 
 /** The card that opens a stage: its number, name and what to do there. */
@@ -351,9 +351,9 @@ function drawRestartPrompt(ctx, text, y, time) {
   ctx.save();
   ctx.translate(VIEW.width / 2, y);
   ctx.scale(pulse, pulse);
-  fillRoundRect(ctx, -270, -27, 540, 54, 27, PALETTE.ink);
-  fillRoundRect(ctx, -265, -22, 530, 44, 22, PALETTE.pumpkin);
-  drawOutlinedText(ctx, text, 0, 1, { size: 25, outlineWidth: 4 });
+  fillRoundRect(ctx, -330, -36, 660, 72, 36, PALETTE.ink);
+  fillRoundRect(ctx, -324, -30, 648, 60, 30, PALETTE.pumpkin);
+  drawOutlinedText(ctx, `↻  ${text}`, 0, 2, { size: 34, outlineWidth: 5 });
   ctx.restore();
 }
 

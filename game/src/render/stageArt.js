@@ -22,7 +22,33 @@ export function paintStageBackdrop(layout) {
       else if (tile === 'X') paintSolidProp(ctx, layout, col, row);
     }
   }
+  if (layout.id === 'kitchen') paintKitchenWallJokes(ctx);
   return canvas;
+}
+
+/** On the kitchen wall: the chalkboard menu (one dish) and the calendar with the big day circled. */
+function paintKitchenWallJokes(ctx) {
+  for (const boardX of [16 * TILE + 22, 28 * TILE - 26]) {
+    fillRoundRect(ctx, boardX, 14, 116, 86, 5, '#8d5a30');
+    fillRoundRect(ctx, boardX + 6, 20, 104, 74, 3, '#2f3b36');
+    drawOutlinedText(ctx, "TODAY'S MENU", boardX + 58, 34, { size: 12, fill: '#f6ecd8', outlineWidth: 0 });
+    strokeLine(ctx, boardX + 16, 44, boardX + 100, 44, 'rgba(246, 236, 216, 0.6)', 1.5);
+    drawOutlinedText(ctx, 'TURKEY', boardX + 58, 62, { size: 20, fill: '#ffd76a', outlineWidth: 0 });
+    drawOutlinedText(ctx, '(if we catch it)', boardX + 58, 82, { size: 10, fill: '#f6ecd8', outlineWidth: 0, weight: 'italic' });
+  }
+  const calendarX = 7 * TILE + 8;
+  fillRoundRect(ctx, calendarX, 16, 76, 84, 4, PALETTE.ink);
+  fillRoundRect(ctx, calendarX + 3, 19, 70, 78, 3, '#fffaf0');
+  ctx.fillStyle = PALETTE.cranberry;
+  ctx.fillRect(calendarX + 3, 19, 70, 20);
+  drawOutlinedText(ctx, 'NOVEMBER', calendarX + 38, 30, { size: 11, outlineWidth: 0 });
+  drawOutlinedText(ctx, '26', calendarX + 38, 62, { size: 34, fill: PALETTE.ink, outlineWidth: 0 });
+  ctx.strokeStyle = PALETTE.cranberry;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(calendarX + 38, 62, 28, 20, -0.1, 0, Math.PI * 2);
+  ctx.stroke();
+  drawOutlinedText(ctx, 'THANKSGIVING', calendarX + 38, 88, { size: 8, fill: PALETTE.cranberry, outlineWidth: 0 });
 }
 
 function paintFloorTile(ctx, layout, theme, col, row) {

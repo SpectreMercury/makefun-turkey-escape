@@ -120,6 +120,7 @@ function drawFarmerSightCone(ctx, farmer, layout) {
   glow.addColorStop(1, `rgba(${colour}, 0.06)`);
   ctx.fillStyle = glow;
   ctx.fill();
+  if (chasing) return; // In a chase the whole wide cone is tinted; an outline would only clutter.
   ctx.strokeStyle = `rgba(${colour}, 0.55)`;
   ctx.lineWidth = 2;
   ctx.stroke();
